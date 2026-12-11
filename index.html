@@ -334,6 +334,230 @@
   }
 
   /* ---------- Gifts / Others tab ---------- */
+  .others-slots {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .others-slot-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    color: var(--text);
+    transition: transform .15s, border-color .2s, box-shadow .2s;
+  }
+  .others-slot-card:hover {
+    border-color: var(--accent);
+  }
+  .others-slot-card:active {
+    transform: scale(.985);
+  }
+  .others-slot-icon {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-size: 1.75rem;
+  }
+  .others-slot-icon.notes-icon {
+    background: rgba(249, 115, 22, .14);
+  }
+  .others-slot-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .others-slot-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .others-slot-desc {
+    font-size: .82rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .others-slot-preview {
+    font-size: .78rem;
+    color: var(--accent);
+    margin-top: 6px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .others-slot-chev {
+    flex: 0 0 auto;
+    font-size: 1.6rem;
+    color: var(--muted);
+    line-height: 1;
+    padding-left: 4px;
+  }
+  .others-subbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .others-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px 7px 10px;
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: border-color .15s, transform .1s;
+  }
+  .others-back-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .others-back-btn:active { transform: scale(.96); }
+  .others-subbar-title {
+    flex: 1;
+    font-size: 1.05rem;
+    font-weight: 800;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .notes-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .notes-tool-btn {
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .notes-tool-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .notes-tool-btn.danger:hover {
+    border-color: var(--danger);
+    background: rgba(225, 29, 72, .1);
+    color: var(--danger);
+  }
+  .notes-textarea {
+    width: 100%;
+    min-height: 46dvh;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--input);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    display: block;
+  }
+  .notes-textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: var(--accent);
+  }
+  .notes-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: .76rem;
+    color: var(--muted);
+  }
+  .notes-saved-badge {
+    color: var(--good);
+    font-weight: 700;
+  }
+  .notes-tasks-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .notes-task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity .15s, border-color .15s, background .15s;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .notes-task-item:hover {
+    border-color: var(--accent);
+  }
+  .notes-task-item.done {
+    opacity: .68;
+  }
+  .notes-task-box {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--muted);
+    background: var(--card);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: .85rem;
+    font-weight: 900;
+    margin-top: 1px;
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .notes-task-item:active .notes-task-box {
+    transform: scale(.9);
+  }
+  .notes-task-item.done .notes-task-box {
+    background: var(--good);
+    border-color: var(--good);
+  }
+  .notes-task-text {
+    flex: 1;
+    min-width: 0;
+    font-size: .94rem;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .notes-task-item.done .notes-task-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
   .gift-card {
     transition: opacity .2s, border-color .2s;
   }
@@ -712,59 +936,143 @@
       </div>
     </section>
 
-    <!-- ================= OTHERS (GIFTS) ================= -->
+    <!-- ================= OTHERS (HUB: GIFTS & NOTES) ================= -->
     <section class="page" id="page-others">
-      <!-- Summary Card -->
-      <div class="card" id="giftSummaryCard">
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <h2 style="margin:0">🎁 Gifts for Others</h2>
-          <span class="pill" id="giftProgressPill">0 / 0 bought</span>
+      <!-- HUB VIEW: Clickable slots -->
+      <div id="othersHubView">
+        <div class="card" style="margin-bottom:14px">
+          <h2 style="margin:0">📂 Others</h2>
+          <p class="muted" style="margin:4px 0 0">Tap a slot below to open your gift list or notes editor.</p>
         </div>
-        <p class="muted" style="margin:4px 0 12px">Keep track of souvenirs and gifts to bring back for family and friends.</p>
-        <div class="stats" style="grid-template-columns:1fr 1fr;gap:10px">
-          <div class="stat">
-            <div class="k">PEOPLE LISTED</div>
-            <div class="v" id="giftTotalPeople">0</div>
-          </div>
-          <div class="stat">
-            <div class="k">GIFTS BOUGHT</div>
-            <div class="v" id="giftBoughtCount" style="color:var(--good)">0</div>
-          </div>
+
+        <div class="others-slots">
+          <button type="button" class="others-slot-card" id="othersSlotGifts">
+            <div class="others-slot-icon">🎁</div>
+            <div class="others-slot-body">
+              <div class="others-slot-title">
+                <span>Gifts</span>
+                <span class="pill" id="othersGiftsPill" style="padding:2px 9px;font-size:.72rem">0 / 0 bought</span>
+              </div>
+              <div class="others-slot-desc">Track souvenirs and gifts to bring back for family &amp; friends.</div>
+              <div class="others-slot-preview" id="othersGiftsPreview">Tap to manage gift recipients</div>
+            </div>
+            <div class="others-slot-chev" aria-hidden="true">›</div>
+          </button>
+
+          <button type="button" class="others-slot-card" id="othersSlotNotes">
+            <div class="others-slot-icon notes-icon">📝</div>
+            <div class="others-slot-body">
+              <div class="others-slot-title">
+                <span>Notes</span>
+                <span class="pill" id="othersNotesPill" style="padding:2px 9px;font-size:.72rem">Empty</span>
+              </div>
+              <div class="others-slot-desc">Type anything you need — packing lists, itineraries, reminders &amp; ideas.</div>
+              <div class="others-slot-preview" id="othersNotesPreview">Tap to start writing</div>
+            </div>
+            <div class="others-slot-chev" aria-hidden="true">›</div>
+          </button>
         </div>
       </div>
 
-      <!-- Add Person Card -->
-      <div class="card">
-        <h2>👤 Add Person</h2>
-        <label for="giftPersonName">Who are you buying for?</label>
-        <input id="giftPersonName" placeholder="e.g. Mum, Dave, Sarah, Colleague" enterkeyhint="next">
+      <!-- SUBVIEW 1: GIFTS -->
+      <div id="othersGiftsView" style="display:none">
+        <div class="others-subbar">
+          <button type="button" class="others-back-btn" id="othersBackFromGifts">‹ Others</button>
+          <div class="others-subbar-title">🎁 Gifts</div>
+        </div>
 
-        <label for="giftPersonIdea">Gift ideas / notes</label>
-        <input id="giftPersonIdea" placeholder="e.g. Silk scarf, local sweets, size M hoodie" enterkeyhint="next">
-
-        <div class="row">
-          <div>
-            <label for="giftPersonBudget">Budget (optional)</label>
-            <input id="giftPersonBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" enterkeyhint="done">
+        <!-- Summary Card -->
+        <div class="card" id="giftSummaryCard">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h2 style="margin:0">🎁 Gifts for Others</h2>
+            <span class="pill" id="giftProgressPill">0 / 0 bought</span>
           </div>
-          <div>
-            <label for="giftPersonCur">Currency</label>
-            <select class="field" id="giftPersonCur"></select>
+          <p class="muted" style="margin:4px 0 12px">Keep track of souvenirs and gifts to bring back for family and friends.</p>
+          <div class="stats" style="grid-template-columns:1fr 1fr;gap:10px">
+            <div class="stat">
+              <div class="k">PEOPLE LISTED</div>
+              <div class="v" id="giftTotalPeople">0</div>
+            </div>
+            <div class="stat">
+              <div class="k">GIFTS BOUGHT</div>
+              <div class="v" id="giftBoughtCount" style="color:var(--good)">0</div>
+            </div>
           </div>
         </div>
 
-        <button class="btn" id="addGiftPersonBtn" type="button" style="margin-top:12px">＋ Add Person</button>
+        <!-- Add Person Card -->
+        <div class="card">
+          <h2>👤 Add Person</h2>
+          <label for="giftPersonName">Who are you buying for?</label>
+          <input id="giftPersonName" placeholder="e.g. Mum, Dave, Sarah, Colleague" enterkeyhint="next">
+
+          <label for="giftPersonIdea">Gift ideas / notes</label>
+          <input id="giftPersonIdea" placeholder="e.g. Silk scarf, local sweets, size M hoodie" enterkeyhint="next">
+
+          <div class="row">
+            <div>
+              <label for="giftPersonBudget">Budget (optional)</label>
+              <input id="giftPersonBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" enterkeyhint="done">
+            </div>
+            <div>
+              <label for="giftPersonCur">Currency</label>
+              <select class="field" id="giftPersonCur"></select>
+            </div>
+          </div>
+
+          <button class="btn" id="addGiftPersonBtn" type="button" style="margin-top:12px">＋ Add Person</button>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="toolbar" style="margin-top:6px">
+          <button class="tb-btn on" id="giftFilterAll" type="button">All (<span id="giftCountAll">0</span>)</button>
+          <button class="tb-btn" id="giftFilterPending" type="button">Needs gift (<span id="giftCountPending">0</span>)</button>
+          <button class="tb-btn" id="giftFilterBought" type="button">Bought (<span id="giftCountBought">0</span>)</button>
+        </div>
+
+        <!-- People List Container -->
+        <div id="giftPeopleList"></div>
       </div>
 
-      <!-- Filter bar -->
-      <div class="toolbar" style="margin-top:6px">
-        <button class="tb-btn on" id="giftFilterAll" type="button">All (<span id="giftCountAll">0</span>)</button>
-        <button class="tb-btn" id="giftFilterPending" type="button">Needs gift (<span id="giftCountPending">0</span>)</button>
-        <button class="tb-btn" id="giftFilterBought" type="button">Bought (<span id="giftCountBought">0</span>)</button>
-      </div>
+      <!-- SUBVIEW 2: NOTES TEXT EDITOR -->
+      <div id="othersNotesView" style="display:none">
+        <div class="others-subbar">
+          <button type="button" class="others-back-btn" id="othersBackFromNotes">‹ Others</button>
+          <div class="others-subbar-title">📝 Notes</div>
+          <span class="notes-saved-badge" id="notesSavedStatus" style="font-size:.78rem">Saved ✓</span>
+        </div>
 
-      <!-- People List Container -->
-      <div id="giftPeopleList"></div>
+        <div class="card">
+          <div class="notes-toolbar">
+            <button type="button" class="notes-tool-btn" id="notesInsertBullet" title="Insert bullet point">• Bullet</button>
+            <button type="button" class="notes-tool-btn" id="notesInsertCheck" title="Insert checkbox">☐ Task</button>
+            <button type="button" class="notes-tool-btn" id="notesInsertDate" title="Insert today's date">📅 Date</button>
+            <button type="button" class="notes-tool-btn" id="notesCopyBtn" title="Copy all notes">📋 Copy</button>
+            <button type="button" class="notes-tool-btn danger" id="notesClearBtn" title="Clear all notes" style="margin-left:auto">🗑 Clear</button>
+          </div>
+
+          <textarea
+            id="othersNotesEditor"
+            class="notes-textarea"
+            placeholder="Write anything you need for this trip…&#10;&#10;• Packing list&#10;• Flight &amp; hotel details&#10;• Places to visit&#10;• Reminders &amp; ideas"
+            spellcheck="true"
+          ></textarea>
+
+          <div class="notes-footer">
+            <span id="notesCountInfo">0 words • 0 chars</span>
+            <span id="notesUpdatedInfo">Auto-saves as you type</span>
+          </div>
+        </div>
+
+        <div class="card" id="notesTasksCard" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <h2 style="margin:0">☑️ Tasks</h2>
+            <span class="pill" id="notesTasksPill">0 / 0 done</span>
+          </div>
+          <p class="muted" style="margin:4px 0 0;font-size:.78rem">Tap a square here or directly inside your notes to tick it off.</p>
+          <ul class="notes-tasks-list" id="notesTasksList"></ul>
+        </div>
+      </div>
     </section>
 
     <!-- ================= SETTINGS ================= -->
@@ -1076,7 +1384,7 @@ const CAT = {
   food: ["🍜", "Food & Drink"], transport: ["🚆", "Transport"], stay: ["🏨", "Accommodation"],
   shopping: ["🛍️", "Shopping"], fun: ["🎢", "Activities"], gifts: ["🎁", "Gifts"], other: ["📦", "Other"]
 };
-const TAB_NAMES = { home: "Home", budget: "Budget", spend: "What I bought", convert: "Converter", others: "Gifts for Others", settings: "Settings" };
+const TAB_NAMES = { home: "Home", budget: "Budget", spend: "What I bought", convert: "Converter", others: "Others", settings: "Settings" };
 
 const TIMEZONES = [
   ["local", "📱 Same as my device", "Your device"],
@@ -1139,6 +1447,7 @@ const defaultTrip = () => ({
   fundGroups: [], fundCollapsed: {}, lastFundGroup: "",
   toBuy: [], spendSubtab: "bought",
   giftPeople: [],
+  notes: "", notesUpdated: 0,
   created: Date.now()
 });
 const defaultApp = () => ({
@@ -1161,6 +1470,8 @@ function loadApp() {
         res.lastFundGroup = res.lastFundGroup || "";
         res.toBuy = res.toBuy || [];
         res.giftPeople = res.giftPeople || [];
+        res.notes = typeof res.notes === "string" ? res.notes : "";
+        res.notesUpdated = res.notesUpdated || 0;
         res.spendSubtab = res.spendSubtab || "bought";
         (res.funds || []).forEach(f => { f.groupId = f.groupId || ""; });
         return res;
@@ -1360,12 +1671,14 @@ function showTab(tab) {
   if (tab === "spend") {
     const isToBuy = state.spendSubtab === "tobuy";
     $("appSub").textContent = isToBuy ? "To-Buy Wishlist" : TAB_NAMES[tab];
+  } else if (tab === "others") {
+    setOthersView("hub", false);
   } else {
     $("appSub").textContent = TAB_NAMES[tab] || "Holiday Money";
   }
   if (tab !== "spend") setSelectMode(false);
   if (tab === "settings") renderTransferUI();
-  if (tab === "others") renderGiftPeople();
+  if (tab === "others") { renderOthersHub(); renderGiftPeople(); renderOthersNotes(); }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => showTab(t.dataset.tab));
@@ -1902,7 +2215,7 @@ function renderAll() {
   }
   $("tripTitle").textContent = state.tripName || "Holiday Money";
   document.title = state.tripName ? `${state.tripName} – Holiday Money` : "Holiday Money";
-  renderSummary(); renderFunds(); renderSpendList(); renderToBuy(); renderSubnavBadges(); renderGiftPeople(); renderLock(); renderConverter(); renderStorageInfo();
+  renderSummary(); renderFunds(); renderSpendList(); renderToBuy(); renderSubnavBadges(); renderOthersHub(); renderGiftPeople(); renderOthersNotes(); renderLock(); renderConverter(); renderStorageInfo();
 }
 
 /* =========================================================
@@ -3260,16 +3573,318 @@ $("resetBtn").onclick = () => {
 };
 
 /* =========================================================
-   Others Tab (Gifts for Others)
+   Others Tab (Hub: Gifts & Notes Editor)
    ========================================================= */
+let othersView = "hub";
 let giftFilter = "all";
 let editingGiftPersonId = null;
 let selectedGiftPersonId = null;
+
+function setOthersView(view, scrollTop = true) {
+  othersView = (view === "gifts" || view === "notes") ? view : "hub";
+  const hub = $("othersHubView");
+  const gifts = $("othersGiftsView");
+  const notes = $("othersNotesView");
+  if (hub) hub.style.display = othersView === "hub" ? "" : "none";
+  if (gifts) gifts.style.display = othersView === "gifts" ? "" : "none";
+  if (notes) notes.style.display = othersView === "notes" ? "" : "none";
+
+  if (state && state.tab === "others") {
+    $("appSub").textContent =
+      othersView === "gifts" ? "Gifts for Others" :
+      othersView === "notes" ? "Notes" :
+      TAB_NAMES.others;
+  }
+
+  if (othersView === "hub") {
+    renderOthersHub();
+  } else if (othersView === "gifts") {
+    renderGiftPeople();
+  } else if (othersView === "notes") {
+    renderOthersNotes(true);
+  }
+  if (scrollTop) window.scrollTo(0, 0);
+}
+
+function renderOthersHub() {
+  if (!state) return;
+  const people = state.giftPeople || [];
+  const total = people.length;
+  const bought = people.filter(p => p.bought).length;
+  if ($("othersGiftsPill")) $("othersGiftsPill").textContent = `${bought} / ${total} bought`;
+  if ($("othersGiftsPreview")) {
+    if (total === 0) {
+      $("othersGiftsPreview").textContent = "Tap to add gift recipients";
+    } else {
+      const pending = total - bought;
+      const names = people.slice(0, 3).map(p => p.name).join(", ") + (total > 3 ? ` +${total - 3} more` : "");
+      $("othersGiftsPreview").textContent = pending > 0 ? `${pending} left • ${names}` : `All bought ✓ • ${names}`;
+    }
+  }
+
+  const text = typeof state.notes === "string" ? state.notes : "";
+  const trimmed = text.trim();
+  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  if ($("othersNotesPill")) {
+    $("othersNotesPill").textContent = trimmed ? `${words} word${words === 1 ? "" : "s"}` : "Empty";
+  }
+  if ($("othersNotesPreview")) {
+    if (!trimmed) {
+      $("othersNotesPreview").textContent = "Tap to start writing";
+    } else {
+      const firstLine = trimmed.split(/\r?\n/).find(l => l.trim().length > 0) || "";
+      $("othersNotesPreview").textContent = firstLine;
+    }
+  }
+}
+
+function updateNotesStats() {
+  if (!state) return;
+  const text = typeof state.notes === "string" ? state.notes : "";
+  const trimmed = text.trim();
+  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  const chars = text.length;
+  if ($("notesCountInfo")) {
+    $("notesCountInfo").textContent = `${words} word${words === 1 ? "" : "s"} • ${chars} char${chars === 1 ? "" : "s"}`;
+  }
+  if ($("notesUpdatedInfo")) {
+    if (state.notesUpdated) {
+      const d = new Date(state.notesUpdated);
+      $("notesUpdatedInfo").textContent = `Updated ${d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`;
+    } else {
+      $("notesUpdatedInfo").textContent = "Auto-saves as you type";
+    }
+  }
+}
+
+function renderOthersNotes(forceSync = false) {
+  if (!state) return;
+  const ed = $("othersNotesEditor");
+  if (!ed) return;
+  const val = typeof state.notes === "string" ? state.notes : "";
+  if (forceSync || document.activeElement !== ed) {
+    if (ed.value !== val) ed.value = val;
+  }
+  updateNotesStats();
+  renderNotesTasks();
+}
+
+function renderNotesTasks() {
+  const card = $("notesTasksCard");
+  const list = $("notesTasksList");
+  const pill = $("notesTasksPill");
+  if (!card || !list || !state) return;
+  const lines = (typeof state.notes === "string" ? state.notes : "").split("\n");
+  const tasks = [];
+  lines.forEach((line, idx) => {
+    const m = line.match(/^(\s*)(☐|☑|\[ \]|\[x\]|\[X\])\s*(.*)$/);
+    if (m) {
+      const done = m[2] === "☑" || m[2].toLowerCase() === "[x]";
+      tasks.push({ lineIdx: idx, done, text: m[3] || "(Empty task)" });
+    }
+  });
+  if (!tasks.length) {
+    card.style.display = "none";
+    list.innerHTML = "";
+    return;
+  }
+  card.style.display = "";
+  const doneCount = tasks.filter(t => t.done).length;
+  if (pill) pill.textContent = `${doneCount} / ${tasks.length} done`;
+  list.innerHTML = tasks.map(t => `
+    <li class="notes-task-item ${t.done ? "done" : ""}" data-line="${t.lineIdx}" role="checkbox" aria-checked="${t.done}" tabindex="0">
+      <span class="notes-task-box" aria-hidden="true">${t.done ? "✓" : ""}</span>
+      <span class="notes-task-text">${esc(t.text)}</span>
+    </li>
+  `).join("");
+}
+
+function toggleNoteTaskLine(lineIdx) {
+  if (!state) return;
+  const ed = $("othersNotesEditor");
+  const text = ed ? ed.value : (state.notes || "");
+  const lines = text.split("\n");
+  if (lineIdx < 0 || lineIdx >= lines.length) return;
+  const line = lines[lineIdx];
+  const m = line.match(/^(\s*)(☐|☑|\[ \]|\[x\]|\[X\])(.*)$/);
+  if (!m) return;
+  const isDone = m[2] === "☑" || m[2].toLowerCase() === "[x]";
+  lines[lineIdx] = m[1] + (isDone ? "☐" : "☑") + m[3];
+  const next = lines.join("\n");
+  state.notes = next;
+  state.notesUpdated = Date.now();
+  if (ed) ed.value = next;
+  save();
+  updateNotesStats();
+  renderNotesTasks();
+  renderOthersHub();
+  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+}
+
+function insertAtNotesCursor(snippet) {
+  const ed = $("othersNotesEditor");
+  if (!ed || !state) return;
+  const start = ed.selectionStart ?? ed.value.length;
+  const end = ed.selectionEnd ?? ed.value.length;
+  const before = ed.value.slice(0, start);
+  const after = ed.value.slice(end);
+  const needsNewline = before.length > 0 && !before.endsWith("\n") && (snippet.startsWith("• ") || snippet.startsWith("☐ "));
+  const toInsert = (needsNewline ? "\n" : "") + snippet;
+  ed.value = before + toInsert + after;
+  const pos = start + toInsert.length;
+  ed.focus();
+  ed.setSelectionRange(pos, pos);
+  state.notes = ed.value;
+  state.notesUpdated = Date.now();
+  save();
+  updateNotesStats();
+  renderNotesTasks();
+  renderOthersHub();
+}
+
+$("othersSlotGifts").onclick = () => setOthersView("gifts");
+$("othersSlotNotes").onclick = () => {
+  setOthersView("notes");
+  setTimeout(() => $("othersNotesEditor")?.focus(), 120);
+};
+$("othersBackFromGifts").onclick = () => setOthersView("hub");
+$("othersBackFromNotes").onclick = () => setOthersView("hub");
+
+let notesSaveTimer = null;
+$("othersNotesEditor").addEventListener("input", () => {
+  if (!state) return;
+  state.notes = $("othersNotesEditor").value;
+  state.notesUpdated = Date.now();
+  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saving…";
+  updateNotesStats();
+  renderNotesTasks();
+  renderOthersHub();
+  clearTimeout(notesSaveTimer);
+  notesSaveTimer = setTimeout(() => {
+    save();
+    if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+  }, 250);
+});
+$("othersNotesEditor").addEventListener("click", () => {
+  if (!state) return;
+  const ed = $("othersNotesEditor");
+  if (ed.selectionStart !== ed.selectionEnd) return;
+  const pos = ed.selectionStart;
+  const val = ed.value;
+  let targetIdx = -1;
+  if (val[pos] === "☐" || val[pos] === "☑") targetIdx = pos;
+  else if (pos > 0 && (val[pos - 1] === "☐" || val[pos - 1] === "☑")) targetIdx = pos - 1;
+  if (targetIdx === -1) return;
+  const nextChar = val[targetIdx] === "☐" ? "☑" : "☐";
+  const scrollTop = ed.scrollTop;
+  ed.value = val.slice(0, targetIdx) + nextChar + val.slice(targetIdx + 1);
+  ed.setSelectionRange(pos, pos);
+  ed.scrollTop = scrollTop;
+  state.notes = ed.value;
+  state.notesUpdated = Date.now();
+  save();
+  updateNotesStats();
+  renderNotesTasks();
+  renderOthersHub();
+  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+});
+$("othersNotesEditor").addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.shiftKey || !state) return;
+  const ed = $("othersNotesEditor");
+  if (ed.selectionStart !== ed.selectionEnd) return;
+  const pos = ed.selectionStart;
+  const val = ed.value;
+  const lineStart = val.lastIndexOf("\n", pos - 1) + 1;
+  const lineText = val.slice(lineStart, pos);
+  const m = lineText.match(/^(\s*)(☐|☑|•)\s+(.*)$/);
+  if (!m) {
+    const emptyM = lineText.match(/^(\s*)(☐|☑|•)\s*$/);
+    if (emptyM) {
+      e.preventDefault();
+      ed.value = val.slice(0, lineStart) + val.slice(pos);
+      ed.setSelectionRange(lineStart, lineStart);
+      state.notes = ed.value;
+      state.notesUpdated = Date.now();
+      save();
+      updateNotesStats();
+      renderNotesTasks();
+      renderOthersHub();
+    }
+    return;
+  }
+  e.preventDefault();
+  const prefix = m[1] + (m[2] === "•" ? "• " : "☐ ");
+  const insert = "\n" + prefix;
+  ed.value = val.slice(0, pos) + insert + val.slice(pos);
+  const nextPos = pos + insert.length;
+  ed.setSelectionRange(nextPos, nextPos);
+  state.notes = ed.value;
+  state.notesUpdated = Date.now();
+  save();
+  updateNotesStats();
+  renderNotesTasks();
+  renderOthersHub();
+});
+$("othersNotesEditor").addEventListener("blur", () => {
+  if (!state) return;
+  clearTimeout(notesSaveTimer);
+  state.notes = $("othersNotesEditor").value;
+  save();
+  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+  renderNotesTasks();
+  renderOthersHub();
+});
+$("notesTasksList").addEventListener("click", e => {
+  const item = e.target.closest(".notes-task-item");
+  if (!item) return;
+  toggleNoteTaskLine(Number(item.dataset.line));
+});
+$("notesTasksList").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const item = e.target.closest(".notes-task-item");
+  if (!item) return;
+  e.preventDefault();
+  toggleNoteTaskLine(Number(item.dataset.line));
+});
+
+$("notesInsertBullet").onclick = () => insertAtNotesCursor("• ");
+$("notesInsertCheck").onclick = () => insertAtNotesCursor("☐ ");
+$("notesInsertDate").onclick = () => {
+  const today = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  insertAtNotesCursor(`[${today}] `);
+};
+$("notesCopyBtn").onclick = async () => {
+  const text = $("othersNotesEditor")?.value || "";
+  if (!text.trim()) return toast("Nothing to copy yet");
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("📋 Notes copied to clipboard!");
+  } catch {
+    $("othersNotesEditor").select();
+    document.execCommand("copy");
+    toast("📋 Notes copied!");
+  }
+};
+$("notesClearBtn").onclick = () => {
+  const text = $("othersNotesEditor")?.value || "";
+  if (!text.trim()) return toast("Notes are already empty");
+  if (!confirm("Clear all text in your notes for this trip?")) return;
+  $("othersNotesEditor").value = "";
+  state.notes = "";
+  state.notesUpdated = Date.now();
+  save();
+  updateNotesStats();
+  renderNotesTasks();
+  renderOthersHub();
+  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+  toast("🗑 Notes cleared");
+};
 
 function renderGiftPeople() {
   const box = $("giftPeopleList");
   if (!box || !state) return;
   state.giftPeople = state.giftPeople || [];
+  renderOthersHub();
 
   const total = state.giftPeople.length;
   const bought = state.giftPeople.filter(p => p.bought).length;
@@ -3565,7 +4180,8 @@ function generateTransferData() {
     payload.tabs.gifts = {
       giftPeople: (state.giftPeople || []).map(p => ({
         id: p.id, name: p.name, idea: p.idea, budget: p.budget, currency: p.currency, bought: !!p.bought, boughtAt: p.boughtAt, created: p.created
-      }))
+      })),
+      notes: typeof state.notes === "string" ? state.notes : ""
     };
   }
 
@@ -3687,6 +4303,7 @@ function packCompactTransfer(payload) {
       p.boughtAt || "",
       p.created || 0
     ]);
+    if (tabs.gifts.notes) out.n = tabs.gifts.notes;
   }
 
   return out;
@@ -3756,7 +4373,7 @@ function unpackCompactTransfer(out) {
     };
   }
 
-  if (out.g) {
+  if (out.g || typeof out.n === "string") {
     payload.tabs.gifts = {
       giftPeople: (out.g || []).map(row => ({
         id: row[0],
@@ -3767,7 +4384,8 @@ function unpackCompactTransfer(out) {
         bought: row[5] === 1,
         boughtAt: row[6] ? Number(row[6]) : null,
         created: row[7] ? Number(row[7]) : Date.now()
-      }))
+      })),
+      notes: typeof out.n === "string" ? out.n : ""
     };
   }
 
@@ -3933,11 +4551,12 @@ async function renderTransferUI() {
   const sCount = payload.tabs.bought ? payload.tabs.bought.expenses.length : 0;
   const tCount = payload.tabs.tobuy ? payload.tabs.tobuy.toBuy.length : 0;
   const gCount = payload.tabs.gifts ? payload.tabs.gifts.giftPeople.length : 0;
+  const hasNotes = !!(payload.tabs.gifts && payload.tabs.gifts.notes && payload.tabs.gifts.notes.trim());
   const parts = [];
   if (payload.tabs.budget) parts.push(`💰 ${bCount} budget item${bCount === 1 ? "" : "s"}`);
   if (payload.tabs.bought) parts.push(`🛍️ ${sCount} purchase${sCount === 1 ? "" : "s"}`);
   if (payload.tabs.tobuy) parts.push(`📝 ${tCount} to-buy item${tCount === 1 ? "" : "s"}`);
-  if (payload.tabs.gifts) parts.push(`🎁 ${gCount} gift recipient${gCount === 1 ? "" : "s"}`);
+  if (payload.tabs.gifts) parts.push(`🎁 ${gCount} gift recipient${gCount === 1 ? "" : "s"}${hasNotes ? " + 📝 notes" : ""}`);
   if ($("transferSummary")) $("transferSummary").textContent = `Ready to share: ${parts.join(" • ")}`;
 
   await renderTransferQR(codeStr);
@@ -4109,6 +4728,19 @@ function applyTransferMerge(data, markAsImported = false) {
         addedCount++;
       }
     });
+    if (tabs.gifts.notes && tabs.gifts.notes.trim()) {
+      const incoming = tabs.gifts.notes.trim();
+      const existing = (state.notes || "").trim();
+      if (!existing) {
+        state.notes = tabs.gifts.notes;
+        state.notesUpdated = Date.now();
+        addedCount++;
+      } else if (!existing.includes(incoming)) {
+        state.notes = existing + "\n\n---\n" + incoming;
+        state.notesUpdated = Date.now();
+        addedCount++;
+      }
+    }
   }
 
   save();
@@ -4134,6 +4766,10 @@ function applyTransferReplace(data) {
   }
   if (tabs.gifts) {
     state.giftPeople = (tabs.gifts.giftPeople || []).map(p => ({ ...p, imported: false }));
+    if (typeof tabs.gifts.notes === "string") {
+      state.notes = tabs.gifts.notes;
+      state.notesUpdated = tabs.gifts.notes ? Date.now() : 0;
+    }
   }
 
   save();
@@ -4157,6 +4793,8 @@ function applyTransferNewTrip(data) {
     groups: (tabs.bought?.groups || []).map(g => ({ ...g })),
     toBuy: (tabs.tobuy?.toBuy || []).map(b => ({ ...b, imported: false })),
     giftPeople: (tabs.gifts?.giftPeople || []).map(p => ({ ...p, imported: false })),
+    notes: typeof tabs.gifts?.notes === "string" ? tabs.gifts.notes : "",
+    notesUpdated: tabs.gifts?.notes ? Date.now() : 0,
     created: Date.now()
   };
   app.trips.push(newTrip);
