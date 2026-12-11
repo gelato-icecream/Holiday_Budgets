@@ -571,13 +571,28 @@
     font-size: 1rem !important;
     font-weight: 800;
     border-radius: 10px !important;
-    background: transparent !important;
-    border: 1px solid transparent !important;
-  }
-  .notes-page-title-input:hover,
-  .notes-page-title-input:focus {
     background: var(--input) !important;
-    border-color: var(--border) !important;
+    border: 1px solid var(--border) !important;
+  }
+  .notes-page-title-input:focus {
+    border-color: var(--accent) !important;
+  }
+  .notes-page-rename-btn {
+    flex: 0 0 auto;
+    background: var(--input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .notes-page-rename-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
   .notes-page-del-btn {
     flex: 0 0 auto;
@@ -1146,6 +1161,7 @@
         <div class="card">
           <div class="notes-page-head">
             <input id="notePageTitleInput" class="notes-page-title-input" placeholder="Page title" enterkeyhint="done">
+            <button type="button" class="notes-page-rename-btn" id="notePageRenameBtn" title="Rename this page">✏️ Rename</button>
             <button type="button" class="notes-page-del-btn" id="notePageDeleteBtn" title="Delete this page">🗑 Page</button>
           </div>
 
@@ -1428,10 +1444,10 @@
   <button class="btn danger" id="egDelete">Delete recipient</button>
 </div>
 
-<!-- New note page sheet -->
+<!-- New / Rename note page sheet -->
 <div class="sheet" id="newNotePageSheet">
   <div class="grab"></div>
-  <h3>📄 New Note Page</h3>
+  <h3 id="nnpSheetTitle">📄 New Note Page</h3>
   <label for="nnpTitle">Page name</label>
   <input id="nnpTitle" placeholder="e.g. Packing list, Flights, Restaurants" enterkeyhint="done">
   <div class="chips" id="nnpPresets" style="margin-top:10px">
@@ -3953,11 +3969,57 @@ function insertAtNotesCursor(snippet) {
   saveActiveNoteContent(ed.value, true);
 }
 
+let notePageSheetMode = "create";
+let renamingNotePageId = null;
+
 function openNewNotePageSheet() {
   if (!state) return;
+  notePageSheetMode = "create";
+  renamingNotePageId = null;
+  if ($("nnpSheetTitle")) $("nnpSheetTitle").textContent = "📄 New Note Page";
+  if ($("nnpCreate")) $("nnpCreate").textContent = "＋ Create page";
   $("nnpTitle").value = "";
   openSheet("newNotePageSheet");
   setTimeout(() => $("nnpTitle")?.focus(), 250);
+}
+
+function openRenameNotePageSheet(page = getActiveNotePage()) {
+  if (!state || !page) return;
+  notePageSheetMode = "rename";
+  renamingNotePageId = page.id;
+  if ($("nnpSheetTitle")) $("nnpSheetTitle").textContent = "✏️ Rename Note Page";
+  if ($("nnpCreate")) $("nnpCreate").textContent = "✓ Save name";
+  $("nnpTitle").value = page.title || "";
+  openSheet("newNotePageSheet");
+  setTimeout(() => {
+    const inp = $("nnpTitle");
+    if (inp) { inp.focus(); inp.select(); }
+  }, 250);
+}
+
+function submitNotePageSheet() {
+  if (notePageSheetMode === "rename") {
+    renameNotePage(renamingNotePageId, $("nnpTitle").value);
+  } else {
+    createNotePage($("nnpTitle").value);
+  }
+}
+
+function renameNotePage(pageId, rawTitle) {
+  if (!state) return;
+  ensureNotePages(state);
+  const page = state.notePages.find(p => p.id === pageId) || getActiveNotePage();
+  if (!page) return;
+  const title = (rawTitle || "").trim();
+  if (!title) return toast("Please enter a page name");
+  page.title = title;
+  page.updated = Date.now();
+  save();
+  closeSheets();
+  renderOthersNotes(true);
+  renderOthersHub();
+  renderTransferUI();
+  toast(`✏️ Renamed page to "${title}"`);
 }
 
 function createNotePage(rawTitle) {
@@ -3987,7 +4049,9 @@ $("notesPagesBar").addEventListener("click", e => {
   const tab = e.target.closest(".notes-page-tab");
   if (!tab || !state) return;
   const id = tab.dataset.pageId;
-  if (id === state.activeNotePageId) return;
+  if (id === state.activeNotePageId) {
+    return openRenameNotePageSheet(getActiveNotePage());
+  }
   state.activeNotePageId = id;
   save();
   renderOthersNotes(true);
@@ -4001,8 +4065,9 @@ $("nnpPresets").addEventListener("click", e => {
   $("nnpTitle").value = btn.dataset.preset;
   $("nnpTitle").focus();
 });
-$("nnpCreate").onclick = () => createNotePage($("nnpTitle").value);
-$("nnpTitle").onkeydown = e => { if (e.key === "Enter") createNotePage($("nnpTitle").value); };
+$("nnpCreate").onclick = submitNotePageSheet;
+$("nnpTitle").onkeydown = e => { if (e.key === "Enter") submitNotePageSheet(); };
+$("notePageRenameBtn").onclick = () => openRenameNotePageSheet(getActiveNotePage());
 
 $("notePageTitleInput").addEventListener("input", () => {
   const page = getActiveNotePage();
@@ -4018,6 +4083,12 @@ $("notePageTitleInput").addEventListener("input", () => {
     if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
   }, 250);
 });
+$("notePageTitleInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    $("notePageTitleInput").blur();
+  }
+});
 $("notePageTitleInput").addEventListener("blur", () => {
   const page = getActiveNotePage();
   if (!page) return;
@@ -4028,6 +4099,7 @@ $("notePageTitleInput").addEventListener("blur", () => {
   save();
   renderNotePagesBar();
   renderOthersHub();
+  renderTransferUI();
 });
 
 $("notePageDeleteBtn").onclick = () => {
