@@ -498,6 +498,104 @@
     color: var(--good);
     font-weight: 700;
   }
+  .notes-pages-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    margin-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .notes-pages-bar::-webkit-scrollbar { display: none; }
+  .notes-page-tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    max-width: 200px;
+    transition: border-color .15s, background .15s, color .15s, transform .1s;
+  }
+  .notes-page-tab:active { transform: scale(.96); }
+  .notes-page-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(14, 165, 164, .28);
+  }
+  .notes-page-tab .np-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .notes-page-add {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1.5px dashed var(--accent);
+    color: var(--accent);
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, transform .1s;
+  }
+  .notes-page-add:active { transform: scale(.96); }
+  .notes-page-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .notes-page-title-input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px !important;
+    min-height: 38px !important;
+    font-size: 1rem !important;
+    font-weight: 800;
+    border-radius: 10px !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+  }
+  .notes-page-title-input:hover,
+  .notes-page-title-input:focus {
+    background: var(--input) !important;
+    border-color: var(--border) !important;
+  }
+  .notes-page-del-btn {
+    flex: 0 0 auto;
+    background: var(--input);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .notes-page-del-btn:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: rgba(225, 29, 72, .1);
+  }
   .notes-tasks-list {
     list-style: none;
     margin: 10px 0 0;
@@ -1042,19 +1140,27 @@
           <span class="notes-saved-badge" id="notesSavedStatus" style="font-size:.78rem">Saved ✓</span>
         </div>
 
+        <!-- Horizontal page tabs -->
+        <div class="notes-pages-bar" id="notesPagesBar"></div>
+
         <div class="card">
+          <div class="notes-page-head">
+            <input id="notePageTitleInput" class="notes-page-title-input" placeholder="Page title" enterkeyhint="done">
+            <button type="button" class="notes-page-del-btn" id="notePageDeleteBtn" title="Delete this page">🗑 Page</button>
+          </div>
+
           <div class="notes-toolbar">
             <button type="button" class="notes-tool-btn" id="notesInsertBullet" title="Insert bullet point">• Bullet</button>
             <button type="button" class="notes-tool-btn" id="notesInsertCheck" title="Insert checkbox">☐ Task</button>
             <button type="button" class="notes-tool-btn" id="notesInsertDate" title="Insert today's date">📅 Date</button>
-            <button type="button" class="notes-tool-btn" id="notesCopyBtn" title="Copy all notes">📋 Copy</button>
-            <button type="button" class="notes-tool-btn danger" id="notesClearBtn" title="Clear all notes" style="margin-left:auto">🗑 Clear</button>
+            <button type="button" class="notes-tool-btn" id="notesCopyBtn" title="Copy page text">📋 Copy</button>
+            <button type="button" class="notes-tool-btn danger" id="notesClearBtn" title="Clear page text" style="margin-left:auto">🧹 Clear</button>
           </div>
 
           <textarea
             id="othersNotesEditor"
             class="notes-textarea"
-            placeholder="Write anything you need for this trip…&#10;&#10;• Packing list&#10;• Flight &amp; hotel details&#10;• Places to visit&#10;• Reminders &amp; ideas"
+            placeholder="Write anything you need on this page…&#10;&#10;• Packing list&#10;• Flight &amp; hotel details&#10;• Places to visit&#10;• Reminders &amp; ideas"
             spellcheck="true"
           ></textarea>
 
@@ -1322,6 +1428,23 @@
   <button class="btn danger" id="egDelete">Delete recipient</button>
 </div>
 
+<!-- New note page sheet -->
+<div class="sheet" id="newNotePageSheet">
+  <div class="grab"></div>
+  <h3>📄 New Note Page</h3>
+  <label for="nnpTitle">Page name</label>
+  <input id="nnpTitle" placeholder="e.g. Packing list, Flights, Restaurants" enterkeyhint="done">
+  <div class="chips" id="nnpPresets" style="margin-top:10px">
+    <button type="button" data-preset="🧳 Packing">🧳 Packing</button>
+    <button type="button" data-preset="✈️ Flights &amp; Hotel">✈️ Flights &amp; Hotel</button>
+    <button type="button" data-preset="📍 Itinerary">📍 Itinerary</button>
+    <button type="button" data-preset="🍜 Food Spots">🍜 Food Spots</button>
+    <button type="button" data-preset="🛍️ Shopping">🛍️ Shopping</button>
+    <button type="button" data-preset="📌 Reminders">📌 Reminders</button>
+  </div>
+  <button class="btn alt" id="nnpCreate" type="button" style="margin-top:14px">＋ Create page</button>
+</div>
+
 <!-- Generic action / prompt sheet -->
 <div class="sheet" id="actionSheet">
   <div class="grab"></div>
@@ -1447,7 +1570,7 @@ const defaultTrip = () => ({
   fundGroups: [], fundCollapsed: {}, lastFundGroup: "",
   toBuy: [], spendSubtab: "bought",
   giftPeople: [],
-  notes: "", notesUpdated: 0,
+  notes: "", notesUpdated: 0, notePages: [], activeNotePageId: "",
   created: Date.now()
 });
 const defaultApp = () => ({
@@ -1472,6 +1595,13 @@ function loadApp() {
         res.giftPeople = res.giftPeople || [];
         res.notes = typeof res.notes === "string" ? res.notes : "";
         res.notesUpdated = res.notesUpdated || 0;
+        res.notePages = Array.isArray(res.notePages) ? res.notePages : [];
+        res.activeNotePageId = res.activeNotePageId || "";
+        if (!res.notePages.length && res.notes) {
+          const firstId = uid();
+          res.notePages = [{ id: firstId, title: "General", content: res.notes, updated: res.notesUpdated || Date.now() }];
+          res.activeNotePageId = firstId;
+        }
         res.spendSubtab = res.spendSubtab || "bought";
         (res.funds || []).forEach(f => { f.groupId = f.groupId || ""; });
         return res;
@@ -3606,6 +3736,32 @@ function setOthersView(view, scrollTop = true) {
   if (scrollTop) window.scrollTo(0, 0);
 }
 
+function ensureNotePages(t = state) {
+  if (!t) return null;
+  if (!Array.isArray(t.notePages)) t.notePages = [];
+  if (!t.notePages.length) {
+    const id = uid();
+    const initialContent = typeof t.notes === "string" ? t.notes : "";
+    t.notePages.push({
+      id,
+      title: "General",
+      content: initialContent,
+      updated: initialContent ? (t.notesUpdated || Date.now()) : 0
+    });
+    t.activeNotePageId = id;
+  }
+  let active = t.notePages.find(p => p.id === t.activeNotePageId);
+  if (!active) {
+    active = t.notePages[0];
+    t.activeNotePageId = active.id;
+  }
+  return active;
+}
+
+function getActiveNotePage() {
+  return ensureNotePages(state);
+}
+
 function renderOthersHub() {
   if (!state) return;
   const people = state.giftPeople || [];
@@ -3622,25 +3778,51 @@ function renderOthersHub() {
     }
   }
 
-  const text = typeof state.notes === "string" ? state.notes : "";
-  const trimmed = text.trim();
-  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  const activePage = ensureNotePages(state);
+  const pages = state.notePages || [];
+  const totalWords = pages.reduce((sum, p) => {
+    const tr = (p.content || "").trim();
+    return sum + (tr ? tr.split(/\s+/).length : 0);
+  }, 0);
   if ($("othersNotesPill")) {
-    $("othersNotesPill").textContent = trimmed ? `${words} word${words === 1 ? "" : "s"}` : "Empty";
+    if (pages.length > 1) {
+      $("othersNotesPill").textContent = `${pages.length} pages`;
+    } else {
+      $("othersNotesPill").textContent = totalWords ? `${totalWords} word${totalWords === 1 ? "" : "s"}` : "Empty";
+    }
   }
   if ($("othersNotesPreview")) {
-    if (!trimmed) {
-      $("othersNotesPreview").textContent = "Tap to start writing";
+    if (pages.length > 1) {
+      const titles = pages.slice(0, 3).map(p => p.title || "Untitled").join(" • ") + (pages.length > 3 ? ` +${pages.length - 3}` : "");
+      $("othersNotesPreview").textContent = titles;
     } else {
-      const firstLine = trimmed.split(/\r?\n/).find(l => l.trim().length > 0) || "";
-      $("othersNotesPreview").textContent = firstLine;
+      const trimmed = (activePage?.content || "").trim();
+      if (!trimmed) {
+        $("othersNotesPreview").textContent = "Tap to start writing";
+      } else {
+        const firstLine = trimmed.split(/\r?\n/).find(l => l.trim().length > 0) || "";
+        $("othersNotesPreview").textContent = firstLine;
+      }
     }
   }
 }
 
+function renderNotePagesBar() {
+  const bar = $("notesPagesBar");
+  if (!bar || !state) return;
+  const active = ensureNotePages(state);
+  const pages = state.notePages || [];
+  bar.innerHTML = pages.map(p => `
+    <button type="button" class="notes-page-tab ${p.id === active.id ? "active" : ""}" data-page-id="${p.id}">
+      <span class="np-title">${esc(p.title || "Untitled")}</span>
+    </button>
+  `).join("") + `<button type="button" class="notes-page-add" id="addNotePageBtn">＋ New page</button>`;
+}
+
 function updateNotesStats() {
-  if (!state) return;
-  const text = typeof state.notes === "string" ? state.notes : "";
+  const page = getActiveNotePage();
+  if (!page) return;
+  const text = typeof page.content === "string" ? page.content : "";
   const trimmed = text.trim();
   const words = trimmed ? trimmed.split(/\s+/).length : 0;
   const chars = text.length;
@@ -3648,8 +3830,8 @@ function updateNotesStats() {
     $("notesCountInfo").textContent = `${words} word${words === 1 ? "" : "s"} • ${chars} char${chars === 1 ? "" : "s"}`;
   }
   if ($("notesUpdatedInfo")) {
-    if (state.notesUpdated) {
-      const d = new Date(state.notesUpdated);
+    if (page.updated) {
+      const d = new Date(page.updated);
       $("notesUpdatedInfo").textContent = `Updated ${d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`;
     } else {
       $("notesUpdatedInfo").textContent = "Auto-saves as you type";
@@ -3659,11 +3841,25 @@ function updateNotesStats() {
 
 function renderOthersNotes(forceSync = false) {
   if (!state) return;
+  const page = ensureNotePages(state);
+  if (!page) return;
+  renderNotePagesBar();
+
+  const titleInput = $("notePageTitleInput");
+  if (titleInput && (forceSync || document.activeElement !== titleInput)) {
+    titleInput.value = page.title || "";
+  }
+  const delBtn = $("notePageDeleteBtn");
+  if (delBtn) {
+    delBtn.style.display = (state.notePages.length > 1) ? "" : "none";
+  }
+
   const ed = $("othersNotesEditor");
-  if (!ed) return;
-  const val = typeof state.notes === "string" ? state.notes : "";
-  if (forceSync || document.activeElement !== ed) {
-    if (ed.value !== val) ed.value = val;
+  if (ed) {
+    const val = typeof page.content === "string" ? page.content : "";
+    if (forceSync || document.activeElement !== ed) {
+      if (ed.value !== val) ed.value = val;
+    }
   }
   updateNotesStats();
   renderNotesTasks();
@@ -3673,8 +3869,9 @@ function renderNotesTasks() {
   const card = $("notesTasksCard");
   const list = $("notesTasksList");
   const pill = $("notesTasksPill");
-  if (!card || !list || !state) return;
-  const lines = (typeof state.notes === "string" ? state.notes : "").split("\n");
+  const page = getActiveNotePage();
+  if (!card || !list || !page) return;
+  const lines = (typeof page.content === "string" ? page.content : "").split("\n");
   const tasks = [];
   lines.forEach((line, idx) => {
     const m = line.match(/^(\s*)(☐|☑|\[ \]|\[x\]|\[X\])\s*(.*)$/);
@@ -3699,10 +3896,35 @@ function renderNotesTasks() {
   `).join("");
 }
 
+function saveActiveNoteContent(nextVal, immediate = true) {
+  const page = getActiveNotePage();
+  if (!page) return;
+  page.content = nextVal;
+  page.updated = Date.now();
+  state.notes = page.content;
+  state.notesUpdated = page.updated;
+  updateNotesStats();
+  renderNotesTasks();
+  renderOthersHub();
+  if (immediate) {
+    clearTimeout(notesSaveTimer);
+    save();
+    if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+  } else {
+    if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saving…";
+    clearTimeout(notesSaveTimer);
+    notesSaveTimer = setTimeout(() => {
+      save();
+      if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+    }, 250);
+  }
+}
+
 function toggleNoteTaskLine(lineIdx) {
-  if (!state) return;
+  const page = getActiveNotePage();
+  if (!page) return;
   const ed = $("othersNotesEditor");
-  const text = ed ? ed.value : (state.notes || "");
+  const text = ed ? ed.value : (page.content || "");
   const lines = text.split("\n");
   if (lineIdx < 0 || lineIdx >= lines.length) return;
   const line = lines[lineIdx];
@@ -3711,14 +3933,8 @@ function toggleNoteTaskLine(lineIdx) {
   const isDone = m[2] === "☑" || m[2].toLowerCase() === "[x]";
   lines[lineIdx] = m[1] + (isDone ? "☐" : "☑") + m[3];
   const next = lines.join("\n");
-  state.notes = next;
-  state.notesUpdated = Date.now();
   if (ed) ed.value = next;
-  save();
-  updateNotesStats();
-  renderNotesTasks();
-  renderOthersHub();
-  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+  saveActiveNoteContent(next, true);
 }
 
 function insertAtNotesCursor(snippet) {
@@ -3734,13 +3950,102 @@ function insertAtNotesCursor(snippet) {
   const pos = start + toInsert.length;
   ed.focus();
   ed.setSelectionRange(pos, pos);
-  state.notes = ed.value;
-  state.notesUpdated = Date.now();
-  save();
-  updateNotesStats();
-  renderNotesTasks();
-  renderOthersHub();
+  saveActiveNoteContent(ed.value, true);
 }
+
+function openNewNotePageSheet() {
+  if (!state) return;
+  $("nnpTitle").value = "";
+  openSheet("newNotePageSheet");
+  setTimeout(() => $("nnpTitle")?.focus(), 250);
+}
+
+function createNotePage(rawTitle) {
+  if (!state) return;
+  ensureNotePages(state);
+  const title = (rawTitle || "").trim() || `Page ${state.notePages.length + 1}`;
+  const page = { id: uid(), title, content: "", updated: Date.now() };
+  state.notePages.push(page);
+  state.activeNotePageId = page.id;
+  save();
+  closeSheets();
+  renderOthersNotes(true);
+  renderOthersHub();
+  renderTransferUI();
+  toast(`📄 Created page "${title}"`);
+  setTimeout(() => {
+    const activeTab = $("notesPagesBar")?.querySelector(".notes-page-tab.active");
+    activeTab?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    $("othersNotesEditor")?.focus();
+  }, 150);
+}
+
+$("notesPagesBar").addEventListener("click", e => {
+  if (e.target.closest("#addNotePageBtn")) {
+    return openNewNotePageSheet();
+  }
+  const tab = e.target.closest(".notes-page-tab");
+  if (!tab || !state) return;
+  const id = tab.dataset.pageId;
+  if (id === state.activeNotePageId) return;
+  state.activeNotePageId = id;
+  save();
+  renderOthersNotes(true);
+  renderOthersHub();
+  tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+});
+
+$("nnpPresets").addEventListener("click", e => {
+  const btn = e.target.closest("[data-preset]");
+  if (!btn) return;
+  $("nnpTitle").value = btn.dataset.preset;
+  $("nnpTitle").focus();
+});
+$("nnpCreate").onclick = () => createNotePage($("nnpTitle").value);
+$("nnpTitle").onkeydown = e => { if (e.key === "Enter") createNotePage($("nnpTitle").value); };
+
+$("notePageTitleInput").addEventListener("input", () => {
+  const page = getActiveNotePage();
+  if (!page) return;
+  page.title = $("notePageTitleInput").value;
+  page.updated = Date.now();
+  const activeTabTitle = $("notesPagesBar")?.querySelector(`.notes-page-tab[data-page-id="${page.id}"] .np-title`);
+  if (activeTabTitle) activeTabTitle.textContent = page.title.trim() || "Untitled";
+  renderOthersHub();
+  clearTimeout(notesSaveTimer);
+  notesSaveTimer = setTimeout(() => {
+    save();
+    if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+  }, 250);
+});
+$("notePageTitleInput").addEventListener("blur", () => {
+  const page = getActiveNotePage();
+  if (!page) return;
+  if (!page.title.trim()) {
+    page.title = "Untitled";
+    $("notePageTitleInput").value = page.title;
+  }
+  save();
+  renderNotePagesBar();
+  renderOthersHub();
+});
+
+$("notePageDeleteBtn").onclick = () => {
+  if (!state) return;
+  ensureNotePages(state);
+  if (state.notePages.length <= 1) return;
+  const page = getActiveNotePage();
+  if (!confirm(`Delete the page "${page.title || "Untitled"}" and all its text?`)) return;
+  const idx = state.notePages.findIndex(p => p.id === page.id);
+  state.notePages.splice(idx, 1);
+  const nextPage = state.notePages[Math.max(0, idx - 1)] || state.notePages[0];
+  state.activeNotePageId = nextPage.id;
+  save();
+  renderOthersNotes(true);
+  renderOthersHub();
+  renderTransferUI();
+  toast(`🗑 Deleted "${page.title || "Untitled"}"`);
+};
 
 $("othersSlotGifts").onclick = () => setOthersView("gifts");
 $("othersSlotNotes").onclick = () => {
@@ -3753,17 +4058,7 @@ $("othersBackFromNotes").onclick = () => setOthersView("hub");
 let notesSaveTimer = null;
 $("othersNotesEditor").addEventListener("input", () => {
   if (!state) return;
-  state.notes = $("othersNotesEditor").value;
-  state.notesUpdated = Date.now();
-  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saving…";
-  updateNotesStats();
-  renderNotesTasks();
-  renderOthersHub();
-  clearTimeout(notesSaveTimer);
-  notesSaveTimer = setTimeout(() => {
-    save();
-    if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
-  }, 250);
+  saveActiveNoteContent($("othersNotesEditor").value, false);
 });
 $("othersNotesEditor").addEventListener("click", () => {
   if (!state) return;
@@ -3780,13 +4075,7 @@ $("othersNotesEditor").addEventListener("click", () => {
   ed.value = val.slice(0, targetIdx) + nextChar + val.slice(targetIdx + 1);
   ed.setSelectionRange(pos, pos);
   ed.scrollTop = scrollTop;
-  state.notes = ed.value;
-  state.notesUpdated = Date.now();
-  save();
-  updateNotesStats();
-  renderNotesTasks();
-  renderOthersHub();
-  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
+  saveActiveNoteContent(ed.value, true);
 });
 $("othersNotesEditor").addEventListener("keydown", e => {
   if (e.key !== "Enter" || e.shiftKey || !state) return;
@@ -3803,12 +4092,7 @@ $("othersNotesEditor").addEventListener("keydown", e => {
       e.preventDefault();
       ed.value = val.slice(0, lineStart) + val.slice(pos);
       ed.setSelectionRange(lineStart, lineStart);
-      state.notes = ed.value;
-      state.notesUpdated = Date.now();
-      save();
-      updateNotesStats();
-      renderNotesTasks();
-      renderOthersHub();
+      saveActiveNoteContent(ed.value, true);
     }
     return;
   }
@@ -3818,21 +4102,11 @@ $("othersNotesEditor").addEventListener("keydown", e => {
   ed.value = val.slice(0, pos) + insert + val.slice(pos);
   const nextPos = pos + insert.length;
   ed.setSelectionRange(nextPos, nextPos);
-  state.notes = ed.value;
-  state.notesUpdated = Date.now();
-  save();
-  updateNotesStats();
-  renderNotesTasks();
-  renderOthersHub();
+  saveActiveNoteContent(ed.value, true);
 });
 $("othersNotesEditor").addEventListener("blur", () => {
   if (!state) return;
-  clearTimeout(notesSaveTimer);
-  state.notes = $("othersNotesEditor").value;
-  save();
-  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
-  renderNotesTasks();
-  renderOthersHub();
+  saveActiveNoteContent($("othersNotesEditor").value, true);
 });
 $("notesTasksList").addEventListener("click", e => {
   const item = e.target.closest(".notes-task-item");
@@ -3855,29 +4129,24 @@ $("notesInsertDate").onclick = () => {
 };
 $("notesCopyBtn").onclick = async () => {
   const text = $("othersNotesEditor")?.value || "";
-  if (!text.trim()) return toast("Nothing to copy yet");
+  if (!text.trim()) return toast("Nothing to copy on this page");
   try {
     await navigator.clipboard.writeText(text);
-    toast("📋 Notes copied to clipboard!");
+    toast("📋 Page copied to clipboard!");
   } catch {
     $("othersNotesEditor").select();
     document.execCommand("copy");
-    toast("📋 Notes copied!");
+    toast("📋 Page copied!");
   }
 };
 $("notesClearBtn").onclick = () => {
   const text = $("othersNotesEditor")?.value || "";
-  if (!text.trim()) return toast("Notes are already empty");
-  if (!confirm("Clear all text in your notes for this trip?")) return;
+  if (!text.trim()) return toast("This page is already empty");
+  const page = getActiveNotePage();
+  if (!confirm(`Clear all text on "${page?.title || "this page"}"?`)) return;
   $("othersNotesEditor").value = "";
-  state.notes = "";
-  state.notesUpdated = Date.now();
-  save();
-  updateNotesStats();
-  renderNotesTasks();
-  renderOthersHub();
-  if ($("notesSavedStatus")) $("notesSavedStatus").textContent = "Saved ✓";
-  toast("🗑 Notes cleared");
+  saveActiveNoteContent("", true);
+  toast("🧹 Page cleared");
 };
 
 function renderGiftPeople() {
@@ -4177,11 +4446,14 @@ function generateTransferData() {
   }
 
   if (incGifts) {
+    ensureNotePages(state);
+    const pages = (state.notePages || []).filter(p => (p.content && p.content.trim()) || (p.title && p.title !== "General"));
     payload.tabs.gifts = {
       giftPeople: (state.giftPeople || []).map(p => ({
         id: p.id, name: p.name, idea: p.idea, budget: p.budget, currency: p.currency, bought: !!p.bought, boughtAt: p.boughtAt, created: p.created
       })),
-      notes: typeof state.notes === "string" ? state.notes : ""
+      notes: typeof state.notes === "string" ? state.notes : "",
+      notePages: pages.map(p => ({ id: p.id, title: p.title || "Untitled", content: p.content || "", updated: p.updated || 0 }))
     };
   }
 
@@ -4303,7 +4575,11 @@ function packCompactTransfer(payload) {
       p.boughtAt || "",
       p.created || 0
     ]);
-    if (tabs.gifts.notes) out.n = tabs.gifts.notes;
+    if (tabs.gifts.notePages && tabs.gifts.notePages.length) {
+      out.np = tabs.gifts.notePages.map(p => [p.id, p.title || "Untitled", p.content || "", p.updated || 0]);
+    } else if (tabs.gifts.notes) {
+      out.n = tabs.gifts.notes;
+    }
   }
 
   return out;
@@ -4373,7 +4649,15 @@ function unpackCompactTransfer(out) {
     };
   }
 
-  if (out.g || typeof out.n === "string") {
+  if (out.g || typeof out.n === "string" || Array.isArray(out.np)) {
+    const unpackedPages = Array.isArray(out.np)
+      ? out.np.map(row => ({
+          id: row[0] || uid(),
+          title: row[1] || "Untitled",
+          content: row[2] || "",
+          updated: row[3] ? Number(row[3]) : 0
+        }))
+      : [];
     payload.tabs.gifts = {
       giftPeople: (out.g || []).map(row => ({
         id: row[0],
@@ -4385,7 +4669,8 @@ function unpackCompactTransfer(out) {
         boughtAt: row[6] ? Number(row[6]) : null,
         created: row[7] ? Number(row[7]) : Date.now()
       })),
-      notes: typeof out.n === "string" ? out.n : ""
+      notes: typeof out.n === "string" ? out.n : "",
+      notePages: unpackedPages
     };
   }
 
@@ -4551,12 +4836,13 @@ async function renderTransferUI() {
   const sCount = payload.tabs.bought ? payload.tabs.bought.expenses.length : 0;
   const tCount = payload.tabs.tobuy ? payload.tabs.tobuy.toBuy.length : 0;
   const gCount = payload.tabs.gifts ? payload.tabs.gifts.giftPeople.length : 0;
-  const hasNotes = !!(payload.tabs.gifts && payload.tabs.gifts.notes && payload.tabs.gifts.notes.trim());
+  const npCount = payload.tabs.gifts && Array.isArray(payload.tabs.gifts.notePages) ? payload.tabs.gifts.notePages.length : 0;
+  const hasNotes = npCount > 0 || !!(payload.tabs.gifts && payload.tabs.gifts.notes && payload.tabs.gifts.notes.trim());
   const parts = [];
   if (payload.tabs.budget) parts.push(`💰 ${bCount} budget item${bCount === 1 ? "" : "s"}`);
   if (payload.tabs.bought) parts.push(`🛍️ ${sCount} purchase${sCount === 1 ? "" : "s"}`);
   if (payload.tabs.tobuy) parts.push(`📝 ${tCount} to-buy item${tCount === 1 ? "" : "s"}`);
-  if (payload.tabs.gifts) parts.push(`🎁 ${gCount} gift recipient${gCount === 1 ? "" : "s"}${hasNotes ? " + 📝 notes" : ""}`);
+  if (payload.tabs.gifts) parts.push(`🎁 ${gCount} gift recipient${gCount === 1 ? "" : "s"}${hasNotes ? (npCount > 1 ? ` + 📝 ${npCount} note pages` : " + 📝 notes") : ""}`);
   if ($("transferSummary")) $("transferSummary").textContent = `Ready to share: ${parts.join(" • ")}`;
 
   await renderTransferQR(codeStr);
@@ -4728,18 +5014,22 @@ function applyTransferMerge(data, markAsImported = false) {
         addedCount++;
       }
     });
-    if (tabs.gifts.notes && tabs.gifts.notes.trim()) {
-      const incoming = tabs.gifts.notes.trim();
-      const existing = (state.notes || "").trim();
-      if (!existing) {
-        state.notes = tabs.gifts.notes;
-        state.notesUpdated = Date.now();
-        addedCount++;
-      } else if (!existing.includes(incoming)) {
-        state.notes = existing + "\n\n---\n" + incoming;
-        state.notesUpdated = Date.now();
-        addedCount++;
-      }
+    const incomingPages = Array.isArray(tabs.gifts.notePages) && tabs.gifts.notePages.length
+      ? tabs.gifts.notePages
+      : (tabs.gifts.notes && tabs.gifts.notes.trim() ? [{ id: uid(), title: "Imported Notes", content: tabs.gifts.notes, updated: Date.now() }] : []);
+    if (incomingPages.length) {
+      ensureNotePages(state);
+      incomingPages.forEach(np => {
+        const existing = state.notePages.find(x => (x.title || "").toLowerCase() === (np.title || "").toLowerCase());
+        if (!existing) {
+          state.notePages.push({ id: uid(), title: np.title || "Untitled", content: np.content || "", updated: np.updated || Date.now() });
+          addedCount++;
+        } else if (np.content && np.content.trim() && !(existing.content || "").includes(np.content.trim())) {
+          existing.content = (existing.content || "").trim() ? `${existing.content.trim()}\n\n---\n${np.content.trim()}` : np.content;
+          existing.updated = Date.now();
+          addedCount++;
+        }
+      });
     }
   }
 
@@ -4766,7 +5056,15 @@ function applyTransferReplace(data) {
   }
   if (tabs.gifts) {
     state.giftPeople = (tabs.gifts.giftPeople || []).map(p => ({ ...p, imported: false }));
-    if (typeof tabs.gifts.notes === "string") {
+    if (Array.isArray(tabs.gifts.notePages) && tabs.gifts.notePages.length) {
+      state.notePages = tabs.gifts.notePages.map(p => ({ id: uid(), title: p.title || "Untitled", content: p.content || "", updated: p.updated || Date.now() }));
+      state.activeNotePageId = state.notePages[0].id;
+      state.notes = state.notePages[0].content || "";
+      state.notesUpdated = state.notePages[0].updated || 0;
+    } else if (typeof tabs.gifts.notes === "string") {
+      const firstId = uid();
+      state.notePages = [{ id: firstId, title: "General", content: tabs.gifts.notes, updated: tabs.gifts.notes ? Date.now() : 0 }];
+      state.activeNotePageId = firstId;
       state.notes = tabs.gifts.notes;
       state.notesUpdated = tabs.gifts.notes ? Date.now() : 0;
     }
@@ -4795,6 +5093,9 @@ function applyTransferNewTrip(data) {
     giftPeople: (tabs.gifts?.giftPeople || []).map(p => ({ ...p, imported: false })),
     notes: typeof tabs.gifts?.notes === "string" ? tabs.gifts.notes : "",
     notesUpdated: tabs.gifts?.notes ? Date.now() : 0,
+    notePages: Array.isArray(tabs.gifts?.notePages) && tabs.gifts.notePages.length
+      ? tabs.gifts.notePages.map(p => ({ id: uid(), title: p.title || "Untitled", content: p.content || "", updated: p.updated || Date.now() }))
+      : [],
     created: Date.now()
   };
   app.trips.push(newTrip);
