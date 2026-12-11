@@ -342,13 +342,13 @@
   .others-slot-card {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
     text-align: left;
     background: var(--card);
     border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 18px 16px;
+    border-radius: 16px;
+    padding: 14px;
     box-shadow: var(--shadow);
     cursor: pointer;
     color: var(--text);
@@ -361,14 +361,14 @@
     transform: scale(.985);
   }
   .others-slot-icon {
-    flex: 0 0 54px;
-    width: 54px;
-    height: 54px;
-    border-radius: 16px;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
     background: var(--accent-soft);
     display: grid;
     place-items: center;
-    font-size: 1.75rem;
+    font-size: 1.45rem;
   }
   .others-slot-icon.notes-icon {
     background: rgba(249, 115, 22, .14);
@@ -410,52 +410,80 @@
   .others-subbar {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
   .others-back-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 7px 14px 7px 10px;
-    font-size: .88rem;
+    padding: 5px 11px 5px 8px;
+    font-size: .82rem;
     font-weight: 700;
     cursor: pointer;
     box-shadow: var(--shadow);
+    white-space: nowrap;
     transition: border-color .15s, transform .1s;
   }
   .others-back-btn:hover { border-color: var(--accent); color: var(--accent); }
   .others-back-btn:active { transform: scale(.96); }
   .others-subbar-title {
     flex: 1;
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 800;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .gifts-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 6px 0 12px;
+  }
+  .gifts-filter-bar .tb-btn {
+    padding: 7px 6px;
+    font-size: .78rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .notes-toolbar {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: 6px;
     margin-bottom: 10px;
   }
   .notes-tool-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     background: var(--input);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 6px 10px;
-    font-size: .8rem;
-    font-weight: 600;
+    padding: 6px 4px;
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1.15;
     cursor: pointer;
-    transition: border-color .15s, background .15s;
+    min-width: 0;
+    white-space: nowrap;
+    transition: border-color .15s, background .15s, transform .1s;
   }
+  .notes-tool-btn .nt-ic {
+    font-size: .95rem;
+    line-height: 1;
+  }
+  .notes-tool-btn:active { transform: scale(.95); }
   .notes-tool-btn:hover {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -513,17 +541,17 @@
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 13px;
+    gap: 5px;
+    padding: 6px 12px;
     border-radius: 999px;
     background: var(--card);
     border: 1.5px solid var(--border);
     color: var(--muted);
-    font-size: .85rem;
+    font-size: .8rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    max-width: 200px;
+    max-width: 155px;
     transition: border-color .15s, background .15s, color .15s, transform .1s;
   }
   .notes-page-tab:active { transform: scale(.96); }
@@ -542,13 +570,13 @@
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 8px 13px;
+    gap: 3px;
+    padding: 6px 11px;
     border-radius: 999px;
     background: var(--accent-soft);
     border: 1.5px dashed var(--accent);
     color: var(--accent);
-    font-size: .85rem;
+    font-size: .8rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -558,7 +586,7 @@
   .notes-page-head {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 10px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
@@ -567,8 +595,8 @@
     flex: 1;
     min-width: 0;
     padding: 6px 10px !important;
-    min-height: 38px !important;
-    font-size: 1rem !important;
+    min-height: 36px !important;
+    font-size: .96rem !important;
     font-weight: 800;
     border-radius: 10px !important;
     background: var(--input) !important;
@@ -577,39 +605,49 @@
   .notes-page-title-input:focus {
     border-color: var(--accent) !important;
   }
-  .notes-page-rename-btn {
-    flex: 0 0 auto;
+  .notes-page-rename-btn,
+  .notes-page-del-btn {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: var(--input);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 10px;
-    padding: 6px 10px;
-    font-size: .82rem;
-    font-weight: 700;
+    padding: 0;
+    font-size: .95rem;
     cursor: pointer;
-    transition: color .15s, border-color .15s, background .15s;
+    transition: color .15s, border-color .15s, background .15s, transform .1s;
   }
+  .notes-page-rename-btn:active,
+  .notes-page-del-btn:active { transform: scale(.93); }
   .notes-page-rename-btn:hover {
     color: var(--accent);
     border-color: var(--accent);
     background: var(--accent-soft);
   }
   .notes-page-del-btn {
-    flex: 0 0 auto;
-    background: var(--input);
-    border: 1px solid var(--border);
     color: var(--muted);
-    border-radius: 10px;
-    padding: 6px 10px;
-    font-size: .82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: color .15s, border-color .15s, background .15s;
   }
   .notes-page-del-btn:hover {
     color: var(--danger);
     border-color: var(--danger);
     background: rgba(225, 29, 72, .1);
+  }
+  #nnpPresets button {
+    padding: 5px 10px;
+    font-size: .8rem;
+  }
+  .gift-card .tobuy-buy-btn {
+    padding: 5px 9px;
+    font-size: .74rem;
+  }
+  .gift-card .del {
+    padding: 5px 6px !important;
+    font-size: .92rem !important;
   }
   .notes-tasks-list {
     list-style: none;
@@ -1137,9 +1175,9 @@
         </div>
 
         <!-- Filter bar -->
-        <div class="toolbar" style="margin-top:6px">
+        <div class="gifts-filter-bar">
           <button class="tb-btn on" id="giftFilterAll" type="button">All (<span id="giftCountAll">0</span>)</button>
-          <button class="tb-btn" id="giftFilterPending" type="button">Needs gift (<span id="giftCountPending">0</span>)</button>
+          <button class="tb-btn" id="giftFilterPending" type="button">Needed (<span id="giftCountPending">0</span>)</button>
           <button class="tb-btn" id="giftFilterBought" type="button">Bought (<span id="giftCountBought">0</span>)</button>
         </div>
 
@@ -1161,16 +1199,16 @@
         <div class="card">
           <div class="notes-page-head">
             <input id="notePageTitleInput" class="notes-page-title-input" placeholder="Page title" enterkeyhint="done">
-            <button type="button" class="notes-page-rename-btn" id="notePageRenameBtn" title="Rename this page">✏️ Rename</button>
-            <button type="button" class="notes-page-del-btn" id="notePageDeleteBtn" title="Delete this page">🗑 Page</button>
+            <button type="button" class="notes-page-rename-btn" id="notePageRenameBtn" title="Rename this page" aria-label="Rename page">✏️</button>
+            <button type="button" class="notes-page-del-btn" id="notePageDeleteBtn" title="Delete this page" aria-label="Delete page">🗑</button>
           </div>
 
           <div class="notes-toolbar">
-            <button type="button" class="notes-tool-btn" id="notesInsertBullet" title="Insert bullet point">• Bullet</button>
-            <button type="button" class="notes-tool-btn" id="notesInsertCheck" title="Insert checkbox">☐ Task</button>
-            <button type="button" class="notes-tool-btn" id="notesInsertDate" title="Insert today's date">📅 Date</button>
-            <button type="button" class="notes-tool-btn" id="notesCopyBtn" title="Copy page text">📋 Copy</button>
-            <button type="button" class="notes-tool-btn danger" id="notesClearBtn" title="Clear page text" style="margin-left:auto">🧹 Clear</button>
+            <button type="button" class="notes-tool-btn" id="notesInsertBullet" title="Insert bullet point"><span class="nt-ic">•</span><span>Bullet</span></button>
+            <button type="button" class="notes-tool-btn" id="notesInsertCheck" title="Insert checkbox"><span class="nt-ic">☐</span><span>Task</span></button>
+            <button type="button" class="notes-tool-btn" id="notesInsertDate" title="Insert today's date"><span class="nt-ic">📅</span><span>Date</span></button>
+            <button type="button" class="notes-tool-btn" id="notesCopyBtn" title="Copy page text"><span class="nt-ic">📋</span><span>Copy</span></button>
+            <button type="button" class="notes-tool-btn danger" id="notesClearBtn" title="Clear page text"><span class="nt-ic">🧹</span><span>Clear</span></button>
           </div>
 
           <textarea
