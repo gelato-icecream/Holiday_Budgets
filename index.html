@@ -8,10 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Holiday Money">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎆</text></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230ea5a4%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2258%22>🎆</text></svg>">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>Holiday Money</title>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 <style>
   :root {
     --bg: #f3f6fb; --card: #ffffff; --text: #1d2433; --muted: #6b7489; --border: #e2e7f0;
@@ -1393,6 +1394,7 @@
         <div class="setting-row"><span>Show totals in</span><select class="field" id="settingsCurrency"></select></div>
         <div class="setting-row"><span>Appearance</span><button class="tb-btn" id="themeBtn2">🌙 Dark</button></div>
         <div class="setting-row"><span>Saved on this device</span><span class="muted" id="storageInfo"></span></div>
+        <div class="setting-row"><span>Offline mode</span><span class="muted" id="offlineStatus">Checking…</span></div>
         <div class="setting-row" id="clearTagsRow">
           <div>
             <div>Imported tags</div>
@@ -5362,6 +5364,74 @@ document.addEventListener("click", e => {
 }, true);
 
 /* =========================================================
+   Offline / PWA Service Worker support
+   ========================================================= */
+let swReady = false;
+function updateOfflineStatus(customMsg) {
+  const el = $("offlineStatus");
+  if (!el) return;
+  if (customMsg) { el.textContent = customMsg; return; }
+  if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+    el.textContent = "Open via https:// to enable";
+    return;
+  }
+  if (!("serviceWorker" in navigator)) {
+    el.textContent = "Not supported in this browser";
+    return;
+  }
+  if (!navigator.onLine) {
+    el.textContent = swReady ? "📡 Offline (saved copy)" : "📡 Offline";
+  } else {
+    el.textContent = swReady ? "✅ Ready offline" : "⏳ Saving for offline…";
+  }
+}
+
+function registerOfflineSupport() {
+  updateOfflineStatus();
+  window.addEventListener("online", () => {
+    updateOfflineStatus();
+    toast("🌐 Back online");
+    fetchRates();
+  });
+  window.addEventListener("offline", () => {
+    updateOfflineStatus();
+    toast("📡 Offline — app & saved data still work");
+  });
+
+  if (!("serviceWorker" in navigator)) return;
+  if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+
+  const doRegister = async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      if (reg.active) {
+        swReady = true;
+        updateOfflineStatus();
+      }
+      const trackWorker = w => {
+        if (!w) return;
+        w.addEventListener("statechange", () => {
+          if (w.state === "activated") {
+            swReady = true;
+            updateOfflineStatus();
+          }
+        });
+      };
+      trackWorker(reg.installing || reg.waiting);
+      reg.addEventListener("updatefound", () => trackWorker(reg.installing));
+      await navigator.serviceWorker.ready;
+      swReady = true;
+      updateOfflineStatus();
+    } catch (err) {
+      console.warn("Service worker registration failed:", err);
+      updateOfflineStatus("⚠️ Couldn't enable offline cache");
+    }
+  };
+  if (document.readyState === "complete") doRegister();
+  else window.addEventListener("load", doRegister, { once: true });
+}
+
+/* =========================================================
    Start up
    ========================================================= */
 async function init() {
@@ -5373,6 +5443,7 @@ async function init() {
   renderTransferUI();
   tick();
   setInterval(tick, 1000);
+  registerOfflineSupport();
   if (await PhotoDB.open()) { await PhotoDB.loadAll(); renderAll(); }
   fetchRates();
 }
